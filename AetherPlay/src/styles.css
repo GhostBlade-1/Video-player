@@ -1,0 +1,425 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Deep dark blue base */
+  --background: oklch(0.13 0.05 260);
+  --foreground: oklch(0.97 0.01 240);
+
+  --card: oklch(0.18 0.06 260);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.15 0.06 260);
+  --popover-foreground: oklch(0.97 0.01 240);
+
+  /* Accent */
+  --primary: oklch(0.55 0.2 260);
+  --primary-foreground: oklch(0.98 0.01 240);
+
+  --secondary: oklch(0.24 0.07 260);
+  --secondary-foreground: oklch(0.97 0.01 240);
+
+  --muted: oklch(0.22 0.05 260);
+  --muted-foreground: oklch(0.72 0.04 250);
+
+  --accent: oklch(0.5 0.22 265);
+  --accent-foreground: oklch(0.98 0.01 240);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.55 0.2 260);
+
+  /* Glass tokens */
+  --glass: oklch(1 0 0 / 6%);
+  --glass-strong: oklch(1 0 0 / 12%);
+  --glass-border: oklch(1 0 0 / 16%);
+
+  /* Gradients */
+  --gradient-aurora:
+    radial-gradient(60% 80% at 15% 10%, oklch(0.35 0.2 260 / 45%), transparent 60%),
+    radial-gradient(50% 70% at 85% 0%, oklch(0.3 0.18 270 / 35%), transparent 60%),
+    radial-gradient(70% 90% at 50% 100%, oklch(0.28 0.16 255 / 35%), transparent 65%),
+    linear-gradient(180deg, oklch(0.11 0.05 260), oklch(0.08 0.04 258));
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.2 260), oklch(0.4 0.18 270));
+
+  /* Shadows */
+  --shadow-glass: 0 8px 32px oklch(0 0 0 / 45%), inset 0 1px 0 oklch(1 0 0 / 8%);
+  --shadow-glow: 0 0 40px oklch(0.55 0.2 260 / 45%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    color: var(--color-foreground);
+    background: var(--gradient-aurora);
+    background-attachment: fixed;
+    font-family:
+      "Inter",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Animated aurora blobs */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(40% 40% at 20% 30%, oklch(0.45 0.22 260 / 22%), transparent 60%),
+      radial-gradient(35% 35% at 80% 70%, oklch(0.4 0.2 270 / 20%), transparent 60%);
+    filter: blur(40px);
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes aurora-drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(3%, -3%, 0) scale(1.1);
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(28px) saturate(1.5);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Custom range/slider look used by the player */
+input[type="range"].player-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 18%);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].player-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px oklch(0.55 0.2 260 / 30%);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].player-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* App shell */
+.aether-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.aether-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border-right: 1px solid var(--glass-border);
+  background: color-mix(in oklch, var(--background) 54%, transparent);
+  backdrop-filter: blur(24px);
+  z-index: 20;
+}
+.aether-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: left;
+}
+.aether-nav {
+  display: grid;
+  gap: 6px;
+}
+.aether-nav button,
+.aether-upload,
+.aether-mobile-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 11px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: left;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.aether-nav button:hover,
+.aether-nav button:focus-visible,
+.aether-mobile-nav button:hover {
+  background: var(--glass-strong);
+  color: var(--foreground);
+}
+.aether-nav button[aria-current="page"],
+.aether-mobile-nav button[aria-current="page"] {
+  background: color-mix(in oklch, var(--primary) 16%, transparent);
+  color: var(--primary);
+}
+.aether-nav svg,
+.aether-upload svg,
+.aether-mobile-nav svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.aether-upload {
+  margin-top: auto;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+}
+.aether-upload:hover {
+  background: var(--glass-strong);
+}
+.aether-main {
+  min-width: 0;
+}
+.aether-header {
+  min-height: 82px;
+  padding: 16px clamp(18px, 3vw, 42px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--glass-border);
+  background: color-mix(in oklch, var(--background) 36%, transparent);
+}
+.aether-header-title h1 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.aether-header-title p {
+  margin-top: 4px;
+  max-width: min(52vw, 620px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.aether-mobile-brand,
+.aether-mobile-nav {
+  display: none;
+}
+.aether-content {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 40px);
+}
+.aether-library-page {
+  width: min(100%, 820px);
+}
+.aether-player-section {
+  margin: 0 0 28px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: #000;
+  box-shadow: var(--shadow-glass);
+}
+.glass-player-embedded {
+  height: auto;
+  aspect-ratio: 16/9;
+  min-height: 240px;
+  max-height: min(72dvh, 780px);
+}
+
+@media (max-width: 760px) {
+  .aether-shell {
+    display: block;
+    padding-bottom: 68px;
+  }
+  .aether-sidebar {
+    display: none;
+  }
+  .aether-header {
+    min-height: 70px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .aether-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .aether-mobile-brand svg {
+    flex: none;
+  }
+  .aether-header-title {
+    min-width: 0;
+    flex: 1;
+  }
+  .aether-header-title h1 {
+    font-size: 16px;
+  }
+  .aether-header-title p {
+    max-width: 100%;
+    font-size: 11px;
+  }
+  .aether-content {
+    padding: 16px;
+  }
+  .aether-mobile-nav {
+    position: fixed;
+    z-index: 50;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 7px max(8px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    border-top: 1px solid var(--glass-border);
+    background: color-mix(in oklch, var(--background) 88%, transparent);
+    backdrop-filter: blur(22px);
+  }
+  .aether-mobile-nav button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 5px 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .aether-mobile-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+  .aether-player-section {
+    margin-bottom: 20px;
+    border-radius: 13px;
+  }
+  .glass-player-embedded {
+    min-height: 180px;
+    max-height: 62dvh;
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 420px) {
+  .aether-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .aether-mobile-brand {
+    width: 100%;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .aether-header-title p {
+    max-width: 70vw;
+  }
+  .aether-content {
+    padding: 12px;
+  }
+  .glass-player-embedded {
+    max-height: 48dvh;
+  }
+  .glass-player-embedded .player-range {
+    min-width: 0;
+  }
+  .glass-player-embedded .glass-player-bottom {
+    padding: 8px;
+  }
+  .glass-player-embedded .glass-player-control-panel {
+    padding: 8px;
+    border-radius: 13px;
+  }
+  .glass-player-embedded .glass-player-volume-range {
+    display: none;
+  }
+}

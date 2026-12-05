@@ -1,0 +1,42 @@
+{
+  "appId": "com.aetherplay.player",
+  "productName": "AetherPlay",
+  "files": ["electron/**/*", "dist-electron/**/*"],
+  "extraResources": [
+    { "from": "node_modules/ffmpeg-static/ffmpeg.exe", "to": "ffmpeg/ffmpeg.exe" },
+    { "from": "node_modules/ffmpeg-static/ffmpeg.exe.LICENSE", "to": "ffmpeg/ffmpeg.exe.LICENSE" },
+    { "from": "node_modules/ffmpeg-static/ffmpeg.exe.README", "to": "ffmpeg/ffmpeg.exe.README" },
+    { "from": "node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe", "to": "ffmpeg/ffprobe.exe" }
+  ],
+  "fileAssociations": [
+    { "ext": "mp4", "description": "MP4 Video", "role": "Viewer" },
+    { "ext": "mkv", "description": "Matroska Video", "role": "Viewer" },
+    { "ext": "webm", "description": "WebM Video", "role": "Viewer" },
+    { "ext": "mov", "description": "QuickTime Movie", "role": "Viewer" },
+    { "ext": "avi", "description": "AVI Video", "role": "Viewer" },
+    { "ext": "m4v", "description": "iTunes Video", "role": "Viewer" },
+    { "ext": "wmv", "description": "Windows Media", "role": "Viewer" },
+    { "ext": "flv", "description": "Flash Video", "role": "Viewer" },
+    { "ext": "ts", "description": "MPEG-TS Video", "role": "Viewer" },
+    { "ext": "m2ts", "description": "Blu-ray Video", "role": "Viewer" },
+    { "ext": "ogv", "description": "Ogg Video", "role": "Viewer" },
+    { "ext": "mpg", "description": "MPEG Video", "role": "Viewer" },
+    { "ext": "mpeg", "description": "MPEG Video", "role": "Viewer" },
+    { "ext": "3gp", "description": "3GP Video", "role": "Viewer" },
+    { "ext": "vob", "description": "DVD Video", "role": "Viewer" },
+    { "ext": "rmvb", "description": "RealMedia Video", "role": "Viewer" },
+    { "ext": "asf", "description": "ASF Video", "role": "Viewer" },
+    { "ext": "f4v", "description": "Flash MP4 Video", "role": "Viewer" }
+  ],
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "AetherPlay"
+  }
+}
